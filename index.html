@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FindIt - Lost & Found Campus</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>FindIt.</h2>
+
+        <div class="menu">
+            <a href="#">Beranda</a>
+            <a href="#">Barang Hilang</a>
+            <a href="#">Barang Ditemukan</a>
+            <a href="#">Tentang Kami</a>
+         </div>
+    </nav>
+
+    
+<section class="hero">
+
+    <h1>Lost Something?</h1>
+
+    <p>
+        Don't worry! Find your lost belongings
+        with FindIt.
+    </p>
+
+    <div class="search-box">
+        <input type="text" id="searchInput"
+placeholder="Cari barang yang hilang...">
+
+<button onclick="cariBarang()">Cari</button>
+    </div>
+
+    <div class="hero-buttons">
+       <button onclick="bukaForm()">Laporkan Barang Hilang</button>
+        <button onclick="bukaFormDitemukan()">Laporkan Barang Ditemukan</button>
+    </div>
+
+</section>
+
+
+<section class="items">
+
+    <h2>Barang Terbaru</h2>
+    <p>Temukan barang yang hilang atau telah ditemukan.</p>
+    <select id="filterStatus" onchange="filterBarang()">
+    <option value="semua">Semua Barang</option>
+    <option value="hilang">Barang Hilang</option>
+    <option value="ditemukan">Barang Ditemukan</option>
+</select>
+
+   
+<div class="item-list">
+
+    <div class="item-card" onclick="lihatDetail(this)">
+    <h3>Tumbler Biru</h3>
+    <p>Status: Hilang</p>
+    <p>Lokasi: Perpustakaan</p>
+    <p>Klik untuk melihat detail</p>
+
+    <div class="detail-info" style="display:none;">
+        <p>Kategori: Botol Minum</p>
+        <p>Warna: Biru</p>
+        <p>Deskripsi: Tumbler berwarna biru yang terakhir terlihat di area perpustakaan.</p>
+    </div>
+</div>
+
+    <div class="item-card" onclick="lihatDetail(this)">
+    <h3>Dompet Hitam</h3>
+    <p>Status: Ditemukan</p>
+    <p>Lokasi: Gedung Kuliah</p>
+    <p>Klik untuk melihat detail</p>
+    <div class="detail-info" style="display:none;">
+        <p>Kategori: Aksesoris</p>
+        <p>Warna: Hitam</p>
+        <p>Deskripsi: Dompet berwarna hitam ditemukan di area gedung kuliah.</p>
+    </div>
+</div>
+    <div class="item-card" onclick="lihatDetail(this)">
+    <h3>Kunci Motor</h3>
+    <p>Status: Ditemukan</p>
+    <p>Lokasi: Area Parkir</p>
+    <p>Klik untuk melihat detail</p>
+
+    <div class="detail-info" style="display:none;">
+        <p>Kategori: Kunci</p>
+        <p>Warna: Hitam</p>
+        <p>Deskripsi: Satu set kunci motor ditemukan di area parkir kampus.</p>
+    </div>
+</div>
+</div>
+</section>
+
+
+<div id="formHilang" class="form-container">
+
+    <h2>Laporkan Barang Hilang</h2>
+
+    <input type="text" id="namaBarang"
+    placeholder="Nama barang">
+
+    <input type="text" id="kategori"
+    placeholder="Kategori barang">
+
+    <input type="text" id="lokasi"
+    placeholder="Lokasi terakhir">
+
+    <input type="date" id="tanggal">
+
+    <textarea id="deskripsi"
+    placeholder="Deskripsi barang"></textarea>
+
+    <button onclick="simpanLaporan()">Kirim Laporan</button>
+
+    <button onclick="tutupForm()">Tutup</button>
+
+</div>
+<div id="formDitemukan" class="form-container">
+
+    <h2>Laporkan Barang Ditemukan</h2>
+
+    <input type="text" id="namaDitemukan"
+    placeholder="Nama barang">
+
+    <input type="text" id="kategoriDitemukan"
+    placeholder="Kategori barang">
+
+    <input type="text" id="lokasiDitemukan"
+    placeholder="Lokasi ditemukan">
+
+    <input type="date" id="tanggalDitemukan">
+
+    <textarea id="deskripsiDitemukan"
+    placeholder="Deskripsi barang"></textarea>
+
+    <button onclick="simpanDitemukan()">Kirim Laporan</button>
+
+    <button onclick="tutupFormDitemukan()">Tutup</button>
+
+</div>
+<div id="detailBarang" class="form-container">
+
+    <h2>Detail Barang</h2>
+
+    <div id="isiDetail"></div>
+
+    <button onclick="tutupDetail()">Tutup</button>
+
+</div>    
+<footer class="footer">
+
+    <h2>FindIt.</h2>
+
+    <p>Helping you find what matters.</p>
+
+    <p class="copyright">
+        © 2026 FindIt. All rights reserved.
+    </p>
+
+</footer>
+<script src="script.js"></script>
+</body>
+
+</html>
